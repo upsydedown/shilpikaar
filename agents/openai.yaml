@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shilpikaar"
+  short_description: "Build, inspect and optimize reusable 3D models"
+  default_prompt: "Use $shilpikaar to build a detailed model with a web preview and a verified master."
