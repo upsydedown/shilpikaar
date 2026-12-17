@@ -1,0 +1,11 @@
+{
+  "name": "@upsydedown/shilpikaar",
+  "version": "1.0.0",
+  "description": "A reusable 3D modeling and reference reconstruction skill for coding agents",
+  "type": "module",
+  "bin": { "shilpikaar": "bin/install.mjs" },
+  "files": ["SKILL.md", "scripts/", "agents/", "bin/"],
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/upsydedown/shilpikaar.git" },
+  "publishConfig": { "access": "public" }
+}

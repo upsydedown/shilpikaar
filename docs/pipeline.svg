@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" role="img" aria-label="Six stages of the Shilpikaar pipeline, from references to tested exports">
+<style>
+text{font-family:monospace;fill:#b7edb4} .box{fill:#10251c;stroke:#4c9a65;stroke-width:1.5}
+.node{animation:glow 6s infinite;opacity:.75}.n1{animation-delay:0s}.n2{animation-delay:1s}.n3{animation-delay:2s}.n4{animation-delay:3s}.n5{animation-delay:4s}.n6{animation-delay:5s}
+@keyframes glow{0%,16%{opacity:1;filter:brightness(1.8)}17%,100%{opacity:.72}}
+@media(prefers-reduced-motion:reduce){.node{animation:none;opacity:1}}
+</style>
+<rect width="1000" height="290" rx="12" fill="#0b1711"/>
+<text x="24" y="32" font-size="15">SHILPIKAAR / BUILD MONITOR</text>
+<text x="24" y="55" font-size="12" fill="#78a887">C:\\STUDIO&gt; run pipeline</text>
+<g stroke="#73b583" stroke-width="2" fill="none">
+<path d="M160 119 H181 m-6 -5 6 5 -6 5 M326 119 H347 m-6 -5 6 5 -6 5 M492 119 H513 m-6 -5 6 5 -6 5 M658 119 H679 m-6 -5 6 5 -6 5 M824 119 H845 m-6 -5 6 5 -6 5"/>
+<path d="M920 155 V219 H95 V155" stroke-dasharray="5 5"/>
+</g>
+<g class="node n1"><rect class="box" x="20" y="82" width="140" height="73" rx="4"/><text x="31" y="105" font-size="12">01 INPUT</text><text x="31" y="132" font-size="15">References</text></g>
+<g class="node n2"><rect class="box" x="186" y="82" width="140" height="73" rx="4"/><text x="197" y="105" font-size="12">02 FORM</text><text x="197" y="132" font-size="15">Geometry</text></g>
+<g class="node n3"><rect class="box" x="352" y="82" width="140" height="73" rx="4"/><text x="363" y="105" font-size="12">03 SURFACE</text><text x="363" y="132" font-size="15">Materials</text></g>
+<g class="node n4"><rect class="box" x="518" y="82" width="140" height="73" rx="4"/><text x="529" y="105" font-size="12">04 DETAIL</text><text x="529" y="132" font-size="15">Bake</text></g>
+<g class="node n5"><rect class="box" x="684" y="82" width="140" height="73" rx="4"/><text x="695" y="105" font-size="12">05 DELIVERY</text><text x="695" y="132" font-size="15">Export</text></g>
+<g class="node n6"><rect class="box" x="850" y="82" width="140" height="73" rx="4"/><text x="861" y="105" font-size="12">06 REVIEW</text><text x="861" y="132" font-size="15">Test / view</text></g>
+<rect x="314" y="199" width="374" height="38" fill="#0b1711"/>
+<text x="330" y="223" font-size="14">↺ Compare · record · refine</text>
+<text x="24" y="270" font-size="12">[ MEMORY ] Verified method choices carry into the next build.</text>
+</svg>

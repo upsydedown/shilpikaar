@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shilpikaar | Studio console</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1714;color:#bdeac0;font:15px/1.55 ui-monospace,Consolas,monospace}main{max-width:1200px;margin:auto;padding:clamp(16px,4vw,48px)}h1,h2,p{margin:0}h1{font:normal clamp(38px,7vw,82px) Georgia,serif;color:#f3d69d}h2{font-size:17px;color:#f3d69d}a{color:#f3d69d}button{font:inherit;background:#13271e;color:#c8f3c5;border:1px solid #487653;border-radius:7px;padding:8px 12px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#294735;border-color:#a1e4a4}button:focus-visible,a:focus-visible{outline:2px solid #ffdf97;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:18px}.card{background:#13231c;border:1px solid #365541;border-radius:15px;padding:22px;min-width:0;overflow:hidden}.hero{grid-column:span 12;background:#132b29 url('../examples/images/frontispiece.png') center/cover;min-height:180px}.flow{grid-column:span 12}.tree{grid-column:span 5}.install{grid-column:span 7}.gallery{grid-column:span 12;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery h2{grid-column:1/-1}.gallery img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:9px}.muted{color:#91aa94;font-size:13px}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:stretch;position:relative}.steps button{text-align:left;min-height:74px;position:relative}.steps button.active{color:#0c1714;background:#b0efaa;border-color:#e1ffda;box-shadow:0 0 16px #6bed6630}.steps button span{display:block;font-size:11px}.rail{height:3px;background:#365541;margin:10px 0;overflow:hidden}.progress{height:100%;background:#a8e89e;width:0;transition:width .3s}.terminal,pre{background:#08120c;border:1px solid #294934;border-radius:8px;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere;color:#b2edac;font:13px/1.6 monospace}details{margin:5px 0 5px 12px}summary{cursor:pointer}code{color:#efd09d}.badge{font-size:11px;color:#90bc95;letter-spacing:.15em}.status{min-height:45px}.hidden,[hidden]{display:none!important}@media(max-width:760px){.tree,.install{grid-column:span 12}.steps{grid-template-columns:repeat(3,1fr)}.gallery{grid-template-columns:1fr 1fr}.hero{background-position:35% center}}
+</style>
+<main>
+<section class="card hero" aria-label="Shilpikaar studio banner"></section>
+<div class="grid">
+<section class="card flow">
+<div class="badge">C:\STUDIO\BUILD.EXE</div><h2>Pipeline monitor</h2>
+<div class="bar"><button id="play">Pause</button><button id="next">Next step</button><button id="reset">Reset</button><span class="muted">Select any stage to inspect it.</span></div>
+<div class="steps" id="steps"></div><div class="rail"><div class="progress" id="progress"></div></div>
+<div class="terminal status" id="status"></div>
+<p class="muted">↺ Review the output, record verified methods and rerun affected stages.</p>
+</section>
+<section class="card tree"><div class="badge">DIRECTORY / EXPLORER</div><h2>Repository files</h2>
+<details open><summary>shilpikaar/</summary>
+<details open><summary>SKILL.md</summary><p>Agent instructions and quality gates.</p></details>
+<details><summary>scripts/</summary><p>pipeline.py · photo matching, build coordination and packaging.</p></details>
+<details><summary>agents/</summary><p>openai.yaml · display metadata for Codex.</p></details>
+<details><summary>bin/</summary><p>install.mjs · copies the skill to your selected agent directory.</p></details>
+<details><summary>docs/</summary><p>dashboard.html · interactive console. pipeline.svg · animated preview.</p></details>
+<details><summary>examples/</summary><p>images/ · renders and banner. models/ · GLB studies. Inspect.html · offline viewer.</p></details>
+<details><summary>package.json</summary><p>npm metadata and CLI entry point.</p></details>
+</details></section>
+<section class="card install"><div class="badge">SETUP / TERMINAL</div><h2>Install Shilpikaar</h2>
+<div class="bar" id="tabs"></div><pre id="command"></pre><button id="copy">Copy command</button> <span id="copied" role="status" class="muted"></span>
+<p class="muted" style="margin-top:12px">Replace the npm scope with your own after publishing. Run project commands in your target project.</p></section>
+<section class="card gallery"><h2>Model studies</h2>
+<a href="../examples/Inspect.html"><img src="../examples/images/tower.jpg" alt="Carved tower">Tower · inspect</a>
+<a href="../examples/Inspect.html"><img src="../examples/images/lotus.jpg" alt="Lotus roof">Lotus · inspect</a>
+<a href="../examples/images/rome.jpg"><img src="../examples/images/rome.jpg" alt="Colosseum reconstruction">Colosseum render</a>
+</section>
+</div><p class="muted" style="margin-top:20px">Shilpikaar / Studio console · Local interactive guide</p>
+</main>
+<script>
+const stages=[
+ ['References','Analyze photos, plans and meshes. Record scale and uncertainty.'],
+ ['Geometry','Build the silhouette, parts, openings and sculpted forms.'],
+ ['Materials','Assign surface color, roughness, normal detail and lighting.'],
+ ['Bake','Transfer fine detail to lighter meshes and texture maps.'],
+ ['Export','Produce master, detail and mobile GLBs with a manifest.'],
+ ['Review','Check geometry, camera controls and performance. Record verified methods.']
+]
+const el=id=>document.getElementById(id)
+let index=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer
+function render(){
+ [...el('steps').children].forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-pressed',i===index)})
+ el('progress').style.width=(index+1)/6*100+'%'
+ el('status').textContent='> ['+String(index+1).padStart(2,'0')+'/06] '+stages[index][0].toUpperCase()+'\n'+stages[index][1]
+ el('play').textContent=playing?'Pause':'Play'
+}
+stages.forEach(([name],i)=>{let b=document.createElement('button');b.innerHTML='<span>0'+(i+1)+' →</span>'+name;b.onclick=()=>{index=i;playing=false;render()};el('steps').append(b)})
+function tick(){clearInterval(timer);timer=setInterval(()=>{if(playing){index=(index+1)%6;render()}},1800)}
+el('play').onclick=()=>{playing=!playing;render();tick()}
+el('next').onclick=()=>{playing=false;index=(index+1)%6;render()}
+el('reset').onclick=()=>{index=0;playing=false;render()}
+const commands={
+ 'Codex project':'npx --package @upsydedown/shilpikaar shilpikaar install --agent codex --scope project',
+ 'Claude project':'npx --package @upsydedown/shilpikaar shilpikaar install --agent claude --scope project',
+ 'Codex user':'npx --package @upsydedown/shilpikaar shilpikaar install --agent codex --scope user',
+ 'Claude user':'npx --package @upsydedown/shilpikaar shilpikaar install --agent claude --scope user'
+}
+let cmd
+function choose(k){cmd=commands[k];el('command').textContent=cmd;[...el('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));el('copied').textContent=''}
+Object.keys(commands).forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>choose(k);el('tabs').append(b)})
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(cmd);el('copied').textContent='Copied'}catch{el('copied').textContent='Select and copy the command above.'}}
+choose('Codex project');render();tick()
+</script></html>
